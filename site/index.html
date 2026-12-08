@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GitHub Actions | CI/CD</title>
+    <title>Simple CI/CD Pipeline</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -22,8 +22,8 @@
             color: #1e293b;
             min-height: 100vh;
             display: flex;
-            align-items: center;
             justify-content: center;
+            align-items: center;
             padding: 24px;
         }
 
@@ -33,165 +33,246 @@
             background: #fff;
             border: 1px solid #e2e8f0;
             border-radius: 14px;
-            padding: 64px;
+            padding: 60px;
         }
 
-        /* CI/CD Logo */
-        .logo-wrapper {
-            width: 82px;
-            height: 82px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #eff6ff;
-            border: 1px solid #dbeafe;
-            border-radius: 20px;
-            margin-bottom: 38px;
-            transition: all .3s ease;
-        }
-
-        .logo-wrapper:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 25px rgba(37, 99, 235, .12);
-        }
-
-        .cicd-logo {
-            width: 52px;
-            height: 52px;
-            overflow: visible;
-        }
-
-        .pipeline {
-            stroke-dasharray: 8 5;
-            animation: flow 1.5s linear infinite;
-        }
-
-        .node {
-            animation: pulse 2s ease-in-out infinite;
-            transform-box: fill-box;
-            transform-origin: center;
-        }
-
-        .node:nth-of-type(2) {
-            animation-delay: .4s;
-        }
-
-        .node:nth-of-type(3) {
-            animation-delay: .8s;
-        }
-
-        @keyframes flow {
-            to {
-                stroke-dashoffset: -26;
-            }
-        }
-
-        @keyframes pulse {
-
-            0%,
-            100% {
-                opacity: 1;
-                transform: scale(1);
-            }
-
-            50% {
-                opacity: .55;
-                transform: scale(.85);
-            }
-        }
-
-        /* Content */
-        .top {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 38px;
-            color: #64748b;
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: 1px;
-        }
-
-        .top-line {
-            width: 28px;
-            height: 2px;
-            background: #2563eb;
-        }
-
-        h1 {
-            font-size: clamp(40px, 7vw, 64px);
-            line-height: 1.1;
-            letter-spacing: -3px;
-            font-weight: 800;
-            color: #0f172a;
-            margin-bottom: 24px;
-        }
-
-        h1 span {
-            color: #2563eb;
-        }
-
-        .description {
-            font-size: 17px;
-            line-height: 1.8;
-            color: #64748b;
-            max-width: 480px;
-            margin-bottom: 45px;
-        }
-
-        .info {
+        /* Header */
+        .brand {
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 16px 0;
-            border-top: 1px solid #e2e8f0;
-            color: #64748b;
+            margin-bottom: 45px;
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+            background: #eff6ff;
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+        }
+
+        .brand-logo svg {
+            width: 25px;
+            height: 25px;
+        }
+
+        .brand-name {
             font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+            letter-spacing: .5px;
         }
 
-        .status {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #22c55e;
-            box-shadow: 0 0 0 4px #dcfce7;
-            animation: statusPulse 2s infinite;
+        .brand-subtitle {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 4px;
         }
 
-        @keyframes statusPulse {
-            50% {
-                box-shadow: 0 0 0 7px rgba(34, 197, 94, .08);
+        /* Heading */
+        .eyebrow {
+            font-size: 12px;
+            font-weight: 700;
+            color: #2563eb;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: clamp(38px, 7vw, 62px);
+            font-weight: 800;
+            letter-spacing: -3px;
+            line-height: 1.15;
+            color: #0f172a;
+            margin-bottom: 20px;
+        }
+
+        .description {
+            max-width: 490px;
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 45px;
+        }
+
+        /* Pipeline */
+        .pipeline-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 28px 20px;
+            margin-bottom: 30px;
+        }
+
+        .pipeline-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #475569;
+            margin-bottom: 26px;
+            letter-spacing: .8px;
+        }
+
+        .pipeline {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .stage {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 11px;
+            min-width: 65px;
+        }
+
+        .stage-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            background: #fff;
+            border: 1px solid #dbeafe;
+            border-radius: 12px;
+            color: #2563eb;
+            transition: .3s ease;
+        }
+
+        .stage-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .stage:hover .stage-icon {
+            background: #2563eb;
+            color: white;
+            transform: translateY(-4px);
+        }
+
+        .stage-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        .connector {
+            flex: 1;
+            height: 2px;
+            min-width: 12px;
+            max-width: 65px;
+            background: #dbeafe;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .connector::after {
+            content: "";
+            position: absolute;
+            width: 35%;
+            height: 100%;
+            background: #2563eb;
+            left: -35%;
+            animation: flow 2s ease-in-out infinite;
+        }
+
+        .connector:nth-of-type(2)::after {
+            animation-delay: .5s;
+        }
+
+        .connector:nth-of-type(4)::after {
+            animation-delay: 1s;
+        }
+
+        @keyframes flow {
+            0% {
+                left: -35%;
+            }
+
+            100% {
+                left: 100%;
             }
         }
 
-        .bottom {
+        /* Status */
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 17px 0;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            50% {
+                box-shadow: 0 0 0 5px #dcfce7;
+            }
+        }
+
+        .status-text {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .status-text strong {
+            color: #334155;
+        }
+
+        /* Footer */
+        .footer {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            margin-top: 50px;
-            padding-top: 22px;
-            border-top: 1px solid #e2e8f0;
+            gap: 15px;
+            margin-top: 28px;
             color: #94a3b8;
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 600;
             letter-spacing: 1px;
         }
 
         @media (max-width: 600px) {
             .container {
-                padding: 35px 25px;
+                padding: 35px 22px;
             }
 
             h1 {
                 letter-spacing: -2px;
             }
 
-            .description {
-                font-size: 15px;
+            .pipeline-card {
+                padding: 24px 10px;
             }
 
-            .bottom {
-                gap: 15px;
+            .stage {
+                min-width: 50px;
+            }
+
+            .stage-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+            .stage-label {
+                font-size: 9px;
+            }
+
+            .footer {
                 flex-wrap: wrap;
             }
         }
@@ -212,57 +293,117 @@
 
     <main class="container">
 
-        <!-- Animated CI/CD Logo -->
-        <div class="logo-wrapper">
-            <svg class="cicd-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Brand -->
+        <div class="brand">
+            <div class="brand-logo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M4 7h5l3 5 3-5h5" />
+                    <path d="M4 17h5l3-5 3 5h5" />
+                    <circle cx="4" cy="7" r="2" />
+                    <circle cx="20" cy="7" r="2" />
+                    <circle cx="4" cy="17" r="2" />
+                    <circle cx="20" cy="17" r="2" />
+                </svg>
+            </div>
 
-                <!-- Pipeline connection -->
-                <path class="pipeline" d="M12 20 H52 M12 44 H52 M20 20 V44 M44 20 V44" stroke="#93C5FD" stroke-width="3"
-                    stroke-linecap="round" />
-
-                <!-- Pipeline nodes -->
-                <rect class="node" x="6" y="14" width="12" height="12" rx="4" fill="#2563EB" />
-
-                <rect class="node" x="26" y="14" width="12" height="12" rx="4" fill="#3B82F6" />
-
-                <rect class="node" x="46" y="14" width="12" height="12" rx="4" fill="#2563EB" />
-
-                <!-- Bottom deployment nodes -->
-                <circle cx="12" cy="44" r="5" fill="#60A5FA" />
-                <circle cx="32" cy="44" r="5" fill="#2563EB" />
-                <circle cx="52" cy="44" r="5" fill="#60A5FA" />
-
-                <!-- Deployment arrow -->
-                <path d="M32 49 V57 M27 53 L32 58 L37 53" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"
-                    stroke-linejoin="round" />
-            </svg>
+            <div>
+                <div class="brand-name">GITHUB ACTIONS</div>
+                <div class="brand-subtitle">Continuous Integration & Deployment</div>
+            </div>
         </div>
 
-        <div class="top">
-            <div class="top-line"></div>
-            SOFTWARE ENGINEERING
-        </div>
+        <!-- Hero -->
+        <div class="eyebrow">SIMPLE CI/CD PIPELINE</div>
 
-        <h1>
-            Hello,<br>
-            <span>CI/CD!</span>
-        </h1>
+        <!-- Keep this exact heading for workflow validation -->
+        <h1>Hello CI/CD!</h1>
 
         <p class="description">
             I'm a Software Engineering student.
-            Exploring modern technologies, writing code,
-            and building something meaningful.
+            Learning how to automate testing, build applications,
+            and deploy websites with GitHub Actions.
         </p>
 
-        <div class="info">
-            <span class="status"></span>
-            GitHub Actions · Continuous Integration & Deployment
+        <!-- Pipeline -->
+        <section class="pipeline-card">
+
+            <div class="pipeline-title">
+                DEPLOYMENT WORKFLOW
+            </div>
+
+            <div class="pipeline">
+
+                <!-- Source -->
+                <div class="stage">
+                    <div class="stage-icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="6" cy="6" r="3" />
+                            <circle cx="18" cy="18" r="3" />
+                            <path d="M6 9v3a6 6 0 0 0 6 6h3" />
+                        </svg>
+                    </div>
+                    <span class="stage-label">Source</span>
+                </div>
+
+                <div class="connector"></div>
+
+                <!-- Test -->
+                <div class="stage">
+                    <div class="stage-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="m5 12 4 4L19 6" />
+                        </svg>
+                    </div>
+                    <span class="stage-label">Test</span>
+                </div>
+
+                <div class="connector"></div>
+
+                <!-- Build -->
+                <div class="stage">
+                    <div class="stage-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+                            <path d="m3 12 9 5 9-5" />
+                            <path d="m3 16 9 5 9-5" />
+                        </svg>
+                    </div>
+                    <span class="stage-label">Build</span>
+                </div>
+
+                <div class="connector"></div>
+
+                <!-- Deploy -->
+                <div class="stage">
+                    <div class="stage-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 16V3" />
+                            <path d="m7 8 5-5 5 5" />
+                            <path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" />
+                        </svg>
+                    </div>
+                    <span class="stage-label">Deploy</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Workflow Information -->
+        <div class="status">
+            <span class="status-dot"></span>
+            <div class="status-text">
+                <strong>GitHub Actions</strong>
+                &nbsp; · &nbsp;
+                Automated CI/CD Workflow
+            </div>
         </div>
 
-        <div class="bottom">
+        <!-- Footer -->
+        <footer class="footer">
             <span>LEARN. BUILD. DEPLOY.</span>
-            <span>2026</span>
-        </div>
+            <span>POWERED BY GITHUB PAGES</span>
+        </footer>
 
     </main>
 
