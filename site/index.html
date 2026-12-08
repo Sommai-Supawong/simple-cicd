@@ -4,12 +4,268 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GitHub Actions CI/CD</title>
+    <title>GitHub Actions | CI/CD</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 850px;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 64px;
+        }
+
+        /* CI/CD Logo */
+        .logo-wrapper {
+            width: 82px;
+            height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            border-radius: 20px;
+            margin-bottom: 38px;
+            transition: all .3s ease;
+        }
+
+        .logo-wrapper:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(37, 99, 235, .12);
+        }
+
+        .cicd-logo {
+            width: 52px;
+            height: 52px;
+            overflow: visible;
+        }
+
+        .pipeline {
+            stroke-dasharray: 8 5;
+            animation: flow 1.5s linear infinite;
+        }
+
+        .node {
+            animation: pulse 2s ease-in-out infinite;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        .node:nth-of-type(2) {
+            animation-delay: .4s;
+        }
+
+        .node:nth-of-type(3) {
+            animation-delay: .8s;
+        }
+
+        @keyframes flow {
+            to {
+                stroke-dashoffset: -26;
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: .55;
+                transform: scale(.85);
+            }
+        }
+
+        /* Content */
+        .top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 38px;
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .top-line {
+            width: 28px;
+            height: 2px;
+            background: #2563eb;
+        }
+
+        h1 {
+            font-size: clamp(40px, 7vw, 64px);
+            line-height: 1.1;
+            letter-spacing: -3px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 24px;
+        }
+
+        h1 span {
+            color: #2563eb;
+        }
+
+        .description {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #64748b;
+            max-width: 480px;
+            margin-bottom: 45px;
+        }
+
+        .info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 0;
+            border-top: 1px solid #e2e8f0;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .status {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 0 4px #dcfce7;
+            animation: statusPulse 2s infinite;
+        }
+
+        @keyframes statusPulse {
+            50% {
+                box-shadow: 0 0 0 7px rgba(34, 197, 94, .08);
+            }
+        }
+
+        .bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 50px;
+            padding-top: 22px;
+            border-top: 1px solid #e2e8f0;
+            color: #94a3b8;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 35px 25px;
+            }
+
+            h1 {
+                letter-spacing: -2px;
+            }
+
+            .description {
+                font-size: 15px;
+            }
+
+            .bottom {
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
 </head>
 
 <body>
-    <h1>Hello CI/CD!</h1>
-    <p>Im software engineering student!</p>
+
+    <main class="container">
+
+        <!-- Animated CI/CD Logo -->
+        <div class="logo-wrapper">
+            <svg class="cicd-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+                <!-- Pipeline connection -->
+                <path class="pipeline" d="M12 20 H52 M12 44 H52 M20 20 V44 M44 20 V44" stroke="#93C5FD" stroke-width="3"
+                    stroke-linecap="round" />
+
+                <!-- Pipeline nodes -->
+                <rect class="node" x="6" y="14" width="12" height="12" rx="4" fill="#2563EB" />
+
+                <rect class="node" x="26" y="14" width="12" height="12" rx="4" fill="#3B82F6" />
+
+                <rect class="node" x="46" y="14" width="12" height="12" rx="4" fill="#2563EB" />
+
+                <!-- Bottom deployment nodes -->
+                <circle cx="12" cy="44" r="5" fill="#60A5FA" />
+                <circle cx="32" cy="44" r="5" fill="#2563EB" />
+                <circle cx="52" cy="44" r="5" fill="#60A5FA" />
+
+                <!-- Deployment arrow -->
+                <path d="M32 49 V57 M27 53 L32 58 L37 53" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+        </div>
+
+        <div class="top">
+            <div class="top-line"></div>
+            SOFTWARE ENGINEERING
+        </div>
+
+        <h1>
+            Hello,<br>
+            <span>CI/CD!</span>
+        </h1>
+
+        <p class="description">
+            I'm a Software Engineering student.
+            Exploring modern technologies, writing code,
+            and building something meaningful.
+        </p>
+
+        <div class="info">
+            <span class="status"></span>
+            GitHub Actions · Continuous Integration & Deployment
+        </div>
+
+        <div class="bottom">
+            <span>LEARN. BUILD. DEPLOY.</span>
+            <span>2026</span>
+        </div>
+
+    </main>
+
 </body>
 
 </html>
