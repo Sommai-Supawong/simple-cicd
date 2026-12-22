@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="The developer portfolio of Sommai Supawong, a Software Engineering student at Nakhon Pathom Rajabhat University." />
+    <link rel="icon" type="image/png" href="/src/assets/portfolio-mark.png" />
+    <title>Sommai Supawong | Developer Portfolio</title>
+    <script>
+      let theme
+      try {
+        theme = localStorage.getItem('portfolio-theme')
+      } catch {
+        // Use the system preference when storage is unavailable.
+      }
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      }
+      document.documentElement.dataset.theme = theme
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
