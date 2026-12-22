@@ -22,3 +22,19 @@ h1,h2,h3,.hero h2,.tile h3,.tag{letter-spacing:normal;line-height:1.6} .brand{le
 @media(max-width:620px){.bar{height:auto;min-height:80px;flex-wrap:wrap;padding:10px 0;gap:8px}.bar .tools{margin-left:auto;gap:6px}.bar .ghost{padding:8px;font-size:12px}.brand{font-size:18px}.languages button{padding:5px 7px}.bar .round,.bar .avatar{width:33px;height:33px}.bar:has(.sessionTitle) .brand{flex-basis:100%;justify-content:flex-start}.bar:has(.sessionTitle) .tools{width:100%;justify-content:flex-end}.hero h2{font-size:32px}.ring b{line-height:1.6}.ring small{font-size:11px}}
 
 .account-form { margin-top: 31px }
+
+.skip-link {
+  position: fixed;
+  inset: .75rem auto auto .75rem;
+  z-index: 10;
+  clip-path: inset(50%);
+  border-radius: .5rem;
+  padding: .5rem 1rem;
+  background: var(--card);
+  color: var(--ink);
+}
+.skip-link:focus {
+  clip-path: none;
+  outline: 3px solid var(--blue);
+}
+#main-content { scroll-margin-top: 150px }

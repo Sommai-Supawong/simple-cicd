@@ -1,4 +1,4 @@
-﻿import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
 import { ConfirmationDialog, Header } from './components/Shell.jsx'
 import { content, translate } from './data/content.js'
 import { Processing, Result, Review, Session } from './features/Interview.jsx'
@@ -192,9 +192,12 @@ export default function App() {
 
   return (
     <>
+      <a className="skip-link" href="#main-content">
+        {db.locale === 'th' ? '????????????????????' : 'Skip to content'}
+      </a>
       <Header page={page} name={db.name} light={db.light} onTheme={switchTheme}
         onNavigate={navigate} onExit={exit} {...language} />
-      <main key={visit}>
+      <main id="main-content" tabIndex={-1} key={visit}>
         {screen}
         <div className="foot">{t('footer')}</div>
       </main>
