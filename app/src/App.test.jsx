@@ -21,7 +21,7 @@ afterEach(() => {
 
 it('starts in Thai, navigates, and restores English and light mode', () => {
   const { unmount } = render(<App />)
-  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Jamie')
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Sommai')
   expect(document.documentElement.lang).toBe('th')
   click('English')
   click('Switch theme')

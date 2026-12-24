@@ -1,4 +1,4 @@
-﻿import { categories, content } from '../data/content.js'
+import { categories, content } from '../data/content.js'
 
 const storageKey = 'ix-demo-v1'
 
@@ -18,7 +18,7 @@ function normalizeInterview(value) {
 
 export function readDatabase() {
   const defaults = {
-    name: 'Jamie Davis',
+    name: 'Sommai',
     light: false,
     locale: 'th',
     records: [0, 1, 3, 2].map((c, i) => ({

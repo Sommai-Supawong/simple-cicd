@@ -226,7 +226,7 @@ const content={en:{sub:['Technical problem-solving','Campaigns and strategy','De
 // Content keys and category indices are stable; labels are presentation only.
 for(const l of ['th','en']) for(const [group,value] of Object.entries(content[l])) messages[l][group]=value;
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
-let db={name:'Jamie Davis',light:false,locale:'th',records:[0,1,3,2].map((c,i)=>({c,date:[29,26,23,20][i]+' Nov 2026',a:content.en.samples.map(a=>a[c]),questionLocales:['en','en']}))},saved=true;
+let db={name:'Sommai',light:false,locale:'th',records:[0,1,3,2].map((c,i)=>({c,date:[29,26,23,20][i]+' Nov 2026',a:content.en.samples.map(a=>a[c]),questionLocales:['en','en']}))},saved=true;
 try{const old=JSON.parse(localStorage.getItem('ix-demo-v1'));if(old&&typeof old==='object')db={...db,...old}}catch{}
 db.locale=['th','en'].includes(db.locale)?db.locale:'th';
 for(const r of [...db.records,...(db.draft?[db.draft]:[])]) r.questionLocales??=['en','en'];
